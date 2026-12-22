@@ -395,9 +395,9 @@ body.loaded .loader { opacity: 0; visibility: hidden; }
   .edge { display: none; }
   .brand-type { font-size: 12px; letter-spacing: 0.36em; }
   .scene-meta { gap: 7px; font-size: 8px; letter-spacing: 0.18em; padding-top: 2px; }
-  .meta-rule { width: 14px; }
+  .meta-rule { display: none; }
   .meta-name { display: none; }
-  .meta-total { display: none; }
+  .meta-total { display: inline; }
 
   .scene-nav {
     bottom: calc(18px + env(safe-area-inset-bottom, 0px));
