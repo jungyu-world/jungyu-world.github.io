@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>JUNGYUWORLD — Gothic Antique Garden · Interactive Showcase v2</title>
+<meta name="description" content="JUNGYUWORLD v2 인터랙티브 쇼케이스 — 고딕 앤틱 가든과 Y2K 치이카와가 겹쳐진 취향 큐레이션 아카이브. @ilovechiika">
+<meta name="theme-color" content="#0d0104">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0104'/%3E%3Cpath d='M32 6 L54 32 L32 58 L10 32 Z' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Cpath d='M32 18 L44 32 L32 46 L20 32 Z' fill='%23ff2a8d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Press+Start+2P&family=VT323&family=Special+Elite&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+<!-- ═══════════════════ PRELOADER ═══════════════════ -->
+<div id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <svg class="pre-sigil" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(212,175,55,.45)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(255,42,141,.55)" stroke-width="1" stroke-dasharray="3 9" class="pre-dash"/>
+      <path d="M100 22 L178 100 L100 178 L22 100 Z" fill="none" stroke="#d4af37" stroke-width="1.6"/>
+      <path d="M100 52 L148 100 L100 148 L52 100 Z" fill="none" stroke="#ff2a8d" stroke-width="1.2"/>
+      <path d="M100 76 L124 100 L100 124 L76 100 Z" fill="rgba(251,229,163,.16)" stroke="#fbe5a3" stroke-width="1.2"/>
+      <line x1="100" y1="8" x2="100" y2="192" stroke="rgba(251,229,163,.25)" stroke-width="1"/>
+      <line x1="8" y1="100" x2="192" y2="100" stroke="rgba(251,229,163,.25)" stroke-width="1"/>
+    </svg>
+    <div class="pre-title">JUNGYUWORLD</div>
+    <div class="pre-sub">SUMMONING THE GARDEN</div>
+    <div class="pre-bar"><i id="preBar"></i></div>
+    <div class="pre-pct" id="prePct">0%</div>
+  </div>
+</div>
+
+<!-- ═══════════════════ ATMOSPHERE LAYERS ═══════════════════ -->
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="mood-overlay" id="moodOverlay" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="scroll-progress"><i id="scrollBar"></i></div>
+
+<!-- ═══════════════════ COBWEB & SPIDER ═══════════════════ -->
+<div class="cobweb" aria-hidden="true">
+  <svg viewBox="0 0 200 200">
+    <path d="M0,0 L200,0 M0,0 L0,200 M0,0 L160,160 M0,0 L200,80 M0,0 L80,200" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+    <path d="M20,0 Q20,20 0,20 M50,0 Q50,50 0,50 M90,0 Q90,90 0,90 M140,0 Q140,140 0,140 M190,0 Q190,190 0,190" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+    <path d="M35,15 Q25,35 15,35 M70,30 Q50,70 30,70 M110,45 Q80,110 45,110 M150,60 Q105,150 60,150" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="0.8"/>
+  </svg>
+</div>
+<button class="spider" id="spiderBtn" aria-label="거미 장난치기" title="거미를 눌러보세요">
+  <svg width="40" height="70" viewBox="0 0 40 70">
+    <line x1="20" y1="0" x2="20" y2="40" stroke="rgba(255,255,255,0.8)" stroke-width="1"/>
+    <g transform="translate(20, 48)">
+      <ellipse cx="0" cy="-2" rx="4" ry="3" fill="#111" stroke="#d4af37" stroke-width="0.8"/>
+      <circle cx="0" cy="5" r="6" fill="#080808" stroke="#ff2a8d" stroke-width="1"/>
+      <path d="M-3,-2 Q-10,-8 -12,0 M-4,1 Q-13,-3 -14,6 M-4,4 Q-12,8 -10,14 M-2,6 Q-8,12 -5,17" fill="none" stroke="#e0e0e0" stroke-width="1"/>
+      <path d="M3,-2 Q10,-8 12,0 M4,1 Q13,-3 14,6 M4,4 Q12,8 10,14 M2,6 Q8,12 5,17" fill="none" stroke="#e0e0e0" stroke-width="1"/>
+      <circle cx="-2" cy="4" r="0.9" fill="#ff2a8d"/>
+      <circle cx="2" cy="4" r="0.9" fill="#ff2a8d"/>
+    </g>
+  </svg>
+</button>
+
+<!-- ═══════════════════ TOP BAR ═══════════════════ -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#hero" aria-label="JUNGYUWORLD 홈">
+    <svg class="brand-sigil" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M32 6 L54 32 L32 58 L10 32 Z" fill="none" stroke="#d4af37" stroke-width="3"/>
+      <path d="M32 18 L44 32 L32 46 L20 32 Z" fill="#ff2a8d"/>
+      <circle cx="32" cy="32" r="3.4" fill="#fbe5a3"/>
+    </svg>
+    <span class="brand-name">JUNGYU<em>WORLD</em></span>
+    <span class="brand-tag">v2</span>
+  </a>
+  <nav class="nav" aria-label="섹션 이동">
+    <a href="#identity">Story</a>
+    <a href="#showcase">Showcase</a>
+    <a href="#gacha">Capsule</a>
+    <a href="#tv">Broadcast</a>
+    <a href="#garden">Garden</a>
+    <a href="#guestbook">Guestbook</a>
+  </nav>
+  <button class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="배경 사운드 켜기">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound-label" id="soundLabel">SOUND OFF</span>
+  </button>
+</header>
+
+<main>
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-content" id="heroContent">
+    <p class="hero-kicker"><span>EST. MMXXVI</span><i></i><span>@ilovechiika</span><i></i><span>GOTHIC ANTIQUE GARDEN</span></p>
+    <h1 class="hero-title" aria-label="JUNGYUWORLD">
+      <span class="t-line glitch" data-text="JUNGYU">JUNGYU</span>
+      <span class="t-line t-line-2 glitch" data-text="WORLD">WORLD</span>
+    </h1>
+    <p class="hero-sub">고딕 앤틱 가든과 Y2K 치이카와가 겹쳐진 취향 큐레이션 아카이브</p>
+    <p class="hero-sub-en">CURATED FINDS · TRAVEL NOTES · MIDNIGHT GARDEN</p>
+    <div class="hero-cta">
+      <a href="#showcase" class="btn btn-primary magnetic">SHOWCASE 보기 <span aria-hidden="true">↓</span></a>
+      <a href="https://www.instagram.com/ilovechiika" target="_blank" rel="noopener" class="btn btn-ghost magnetic">INSTAGRAM <span aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="hero-chips">
+      <li class="chip chip-online"><i></i>Online Now</li>
+      <li class="chip">E-commerce Boss</li>
+      <li class="chip">Travel &amp; Nomad Life</li>
+      <li class="chip">Based in Asia</li>
+    </ul>
+  </div>
+  <a class="scroll-cue" href="#identity" aria-label="아래로 스크롤">
+    <span class="cue-text">SCROLL</span>
+    <span class="cue-line"><i></i></span>
+  </a>
+</section>
+
+<!-- ═══════════════════ MARQUEE ═══════════════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>GOTHIC ANTIQUE GARDEN</span><b>✦</b>
+    <span>Y2K CHIIKAWA CURATION</span><b>✦</b>
+    <span>CURATED FINDS</span><b>✦</b>
+    <span>@ILOVECHIIKA</span><b>✦</b>
+    <span>MIDNIGHT GARDEN</span><b>✦</b>
+    <span>SHISHI-ODOSHI</span><b>✦</b>
+    <span>GOTHIC ANTIQUE GARDEN</span><b>✦</b>
+    <span>Y2K CHIIKAWA CURATION</span><b>✦</b>
+    <span>CURATED FINDS</span><b>✦</b>
+    <span>@ILOVECHIIKA</span><b>✦</b>
+    <span>MIDNIGHT GARDEN</span><b>✦</b>
+    <span>SHISHI-ODOSHI</span><b>✦</b>
+  </div>
+</div>
+
+<!-- ═══════════════════ 01 · THE CURATOR ═══════════════════ -->
+<section class="section" id="identity">
+  <header class="sec-head" data-reveal>
+    <p class="sec-kicker">01 — THE CURATOR</p>
+    <h2 class="sec-title">정원의 주인장</h2>
+    <p class="sec-desc">어두운 벽지 위로 샹들리에 불빛이 번지는 자리. 취향으로 고른 것들만 모아두는 작은 세계.</p>
+  </header>
+
+  <div class="identity-grid">
+    <div class="portrait-stage" data-reveal>
+      <div class="frame-card tilt" data-tilt>
+        <div class="frame-inner">
+          <div class="frame-photo">
+            <img src="profile.jpg" alt="JUNGYU 프로필 사진" width="1086" height="1448">
+            <span class="photo-sheen" aria-hidden="true"></span>
+          </div>
+          <div class="frame-copy">
+            <p class="frame-quote">"if u cant handle me at my worst u dont deserve me at my most <em>~painful~</em>"</p>
+            <ul class="frame-lines">
+              <li><b>Male / 24</b></li>
+              <li>E-commerce Boss</li>
+              <li>Based in Asia 🌍</li>
+              <li>Travel &amp; Nomad Life ✈️</li>
+            </ul>
+            <span class="online-tag"><i></i>Online Now</span>
+          </div>
+        </div>
+        <img class="frame-ornament" src="antique-frame.png" alt="" aria-hidden="true">
+        <div class="frame-glare" aria-hidden="true"></div>
+      </div>
+      <p class="stage-caption">— PORTRAIT IN THE ANTIQUE FRAME · EST. 2026 —</p>
+    </div>
+
+    <div class="identity-copy glass" data-reveal style="--d:.12s">
+      <p class="lead">취향으로 고른 아이템과 여행의 기록을 모아두는 작은 정원.</p>
+      <p>고딕 앤틱 가든의 무드 위에 Y2K·치이카와 감성을 얹었습니다. 직접 골라본 추천 아이템은 스마트스토어 링크로, 여행 정보는 네이버 블로그에, 일상은 인스타그램에 남깁니다.</p>
+      <div class="stat-row">
+        <div class="stat"><span class="stat-num">02</span><span class="stat-label">CURATED ITEMS</span></div>
+        <div class="stat"><span class="stat-num">04</span><span class="stat-label">CHANNELS</span></div>
+        <div class="stat"><span class="stat-num">24H</span><span class="stat-label">OPEN GARDEN</span></div>
+      </div>
+      <p class="identity-note">※ 이 페이지는 별도 프리뷰(v2)입니다. 기존 사이트는 그대로 운영 중입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 02 · FIND ME ═══════════════════ -->
+<section class="section" id="links">
+  <header class="sec-head" data-reveal>
+    <p class="sec-kicker">02 — FIND ME</p>
+    <h2 class="sec-title">초대된 채널들</h2>
+    <p class="sec-desc">정원의 문은 네 곳으로 열려 있습니다.</p>
+  </header>
+  <div class="link-grid">
+    <a class="link-card" data-accent="pink" href="https://www.instagram.com/ilovechiika" target="_blank" rel="noopener" data-reveal style="--d:0s">
+      <span class="link-glow" aria-hidden="true"></span>
+      <span class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </span>
+      <span class="link-meta"><span class="link-name">인스타그램</span><span class="link-handle">@ilovechiika</span></span>
+      <span class="link-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="link-card" data-accent="green" href="https://m.blog.naver.com/ilovechiika" target="_blank" rel="noopener" data-reveal style="--d:.06s">
+      <span class="link-glow" aria-hidden="true"></span>
+      <span class="link-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.273 12.845L7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845z"/></svg>
+      </span>
+      <span class="link-meta"><span class="link-name">여행정보</span><span class="link-handle">NAVER BLOG</span></span>
+      <span class="link-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="link-card" data-accent="gold" href="https://naver.me/FUivMPxk" target="_blank" rel="noopener" data-reveal style="--d:.12s">
+      <span class="link-glow" aria-hidden="true"></span>
+      <span class="link-icon"><span class="link-emoji" aria-hidden="true">🧸</span></span>
+      <span class="link-meta"><span class="link-name">추천아이템</span><span class="link-handle">CURATED LIST</span></span>
+      <span class="link-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="link-card" data-accent="purple" href="mailto:jungyuday@gmail.com" data-reveal style="--d:.18s">
+      <span class="link-glow" aria-hidden="true"></span>
+      <span class="link-icon"><span class="link-emoji" aria-hidden="true">💌</span></span>
+      <span class="link-meta"><span class="link-name">각종문의</span><span class="link-handle">jungyuday@gmail.com</span></span>
+      <span class="link-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════ 03 · CURATED SHOWCASE ═══════════════════ -->
+<section class="section" id="showcase">
+  <header class="sec-head" data-reveal>
+    <p class="sec-kicker">03 — CURATED SHOWCASE</p>
+    <h2 class="sec-title">주인장 추천 아이템</h2>
+    <p class="sec-desc">실제로 판매 중인 두 아이템. 카드를 기울여 보면 빛이 따라옵니다.</p>
+  </header>
+
+  <div class="showcase-grid">
+    <article class="product-card tilt" data-tilt data-accent="pink" data-reveal>
+      <div class="product-media">
+        <span class="product-badge">CURATOR'S PICK · 01</span>
+        <img src="item1.jpg" alt="퍼글러 인형" width="1206" height="1210" loading="lazy">
+        <span class="product-halo" aria-hidden="true"></span>
+      </div>
+      <div class="product-body">
+        <p class="product-tag">KEYRING PLUSH</p>
+        <h3 class="product-name">🧸 퍼글러 인형</h3>
+        <div class="product-foot">
+          <p class="product-price">24,900<small>₩</small></p>
+          <span class="product-stock"><i></i>ON SALE</span>
+        </div>
+        <a class="btn btn-buy" href="https://naver.me/xB7KN3wD" target="_blank" rel="noopener">스마트스토어에서 보기 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="product-sheen" aria-hidden="true"></div>
+    </article>
+
+    <article class="product-card tilt" data-tilt data-accent="gold" data-reveal style="--d:.1s">
+      <div class="product-media">
+        <span class="product-badge">CURATOR'S PICK · 02</span>
+        <img src="item2.jpg" alt="치이카와 피그어" width="1000" height="1000" loading="lazy">
+        <span class="product-halo" aria-hidden="true"></span>
+      </div>
+      <div class="product-body">
+        <p class="product-tag">CHIIKAWA × McCOLLAB · 8 TYPES</p>
+        <h3 class="product-name">🍟 치이카와 피그어</h3>
+        <div class="product-foot">
+          <p class="product-price">19,900<small>₩</small></p>
+          <span class="product-stock"><i></i>ON SALE</span>
+        </div>
+        <a class="btn btn-buy" href="https://naver.me/GGGgapVq" target="_blank" rel="noopener">스마트스토어에서 보기 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="product-sheen" aria-hidden="true"></div>
+    </article>
+  </div>
+  <p class="showcase-note">가격·재고·상세 정보는 네이버 스마트스토어 기준입니다 · 모든 링크 새 창으로 열림</p>
+</section>
+
+<!-- ═══════════════════ 04 · LUCKY CAPSULE ═══════════════════ -->
+<section class="section" id="gacha">
+  <header class="sec-head" data-reveal>
+    <p class="sec-kicker">04 — LUCKY CAPSULE</p>
+    <h2 class="sec-title">오늘의 캡슐 뽑기</h2>
+    <p class="sec-desc">버튼을 누르면 캡슐이 굴러 떨어져, 실제 추천 상품 2종 중 하나를 열어줍니다.</p>
+  </header>
+
+  <div class="gacha-grid">
+    <div class="gacha-stage" data-reveal>
+      <div class="gacha-machine" id="gachaMachine">
+        <div class="machine-finial" aria-hidden="true"><i></i><b></b><i></i></div>
+        <div class="dome">
+          <div class="dome-inner" id="domeInner">
+            <span class="cap" style="--c1:#ff2a8d;--c2:#ffd1e6;--x:8%;--y:50%;--d:.2;--r:-12deg"></span>
+            <span class="cap" style="--c1:#d4af37;--c2:#fff3c4;--x:32%;--y:56%;--d:1.1;--r:18deg"></span>
+            <span class="cap" style="--c1:#b537ff;--c2:#e8ccff;--x:57%;--y:54%;--d:.6;--r:-28deg"></span>
+            <span class="cap" style="--c1:#00f2fe;--c2:#c8fbff;--x:76%;--y:42%;--d:1.6;--r:22deg"></span>
+            <span class="cap" style="--c1:#00ff9d;--c2:#ccffe9;--x:20%;--y:26%;--d:1.9;--r:30deg"></span>
+            <span class="cap" style="--c1:#ff2a8d;--c2:#ffd1e6;--x:48%;--y:24%;--d:.9;--r:8deg"></span>
+            <span class="cap" style="--c1:#fbe5a3;--c2:#fffbe8;--x:70%;--y:16%;--d:2.3;--r:-18deg"></span>
+          </div>
+          <span class="dome-shine" aria-hidden="true"></span>
+          <span class="dome-rim" aria-hidden="true"></span>
+        </div>
+        <div class="machine-collar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="machine-base">
+          <div class="machine-panel">
+            <div class="chute" aria-hidden="true"><span></span></div>
+            <button class="crank" id="crank" tabindex="-1" aria-hidden="true"><span></span></button>
+          </div>
+          <div class="capsule-drop" id="capsuleDrop" aria-hidden="true"></div>
+        </div>
+        <button class="gacha-btn magnetic" id="gachaBtn" aria-label="캡슐 뽑기">
+          <span class="gacha-btn-main">TURN THE CAPSULE</span>
+          <span class="gacha-btn-sub">캡슐 뽑기 — 클릭</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="gacha-result glass" id="gachaResult" aria-live="polite" data-reveal style="--d:.1s">
+      <div class="result-empty" id="resultEmpty">
+        <p class="result-kicker">LUCKY CAPSULE</p>
+        <div class="result-orb" aria-hidden="true"><span>?</span></div>
+        <h3>오늘의 추천 아이템은?</h3>
+        <p>캡슐을 돌리면 주인장 추천 아이템 2종 중 하나가 열립니다.</p>
+      </div>
+      <div class="result-card" id="resultCard" hidden>
+        <p class="result-kicker">✦ YOU GOT ✦</p>
+        <div class="result-media"><img id="resultImg" src="item1.jpg" alt=""></div>
+        <h3 id="resultName">퍼글러 인형</h3>
+        <p class="result-price" id="resultPrice">24,900₩</p>
+        <a class="btn btn-buy" id="resultLink" href="https://naver.me/xB7KN3wD" target="_blank" rel="noopener">스마트스토어에서 보기 <span aria-hidden="true">↗</span></a>
+        <p class="result-note">실제 쇼케이스 상품 2종 중 1종이 무작위로 열립니다.</p>
+      </div>
+      <p class="result-history" id="resultHistory"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 05 · MIDNIGHT BROADCAST ═══════════════════ -->
+<section class="section" id="tv">
+  <header class="sec-head" data-reveal>
+    <p class="sec-kicker">05 — MIDNIGHT BROADCAST</p>
+    <h2 class="sec-title">심야 방송국</h2>
+    <p class="sec-desc">브라운관 TV. POWER를 누르면 심야 채널이 켜지고, CH 노브로 채널을 넘깁니다.</p>
+  </header>
+
+  <div class="tv-wrap" data-reveal>
+    <div class="tv-antenna-rig" aria-hidden="true">
+      <div class="tv-antenna-left"></div>
+      <div class="tv-antenna-right"></div>
+    </div>
+    <div class="tv-chassis">
+      <div class="tv-screen-bezel">
+        <canvas id="tvCanvas" width="640" height="400" aria-label="TV 대기 화면: 고딕 성과 달, 비"></canvas>
+        <div class="tv-frame-yt" id="tvFrameHost"></div>
+        <div class="tv-fallback" id="tvFallback" hidden>
+          <p class="tv-fallback-kicker">SIGNAL LOST</p>
+          <p class="tv-fallback-title" id="tvFallbackTitle">CH-01 · CYBER GOTHIC BGM</p>
+          <a class="tv-fallback-link" id="tvFallbackLink" href="https://www.youtube.com/watch?v=S7y0a8pDKUQ" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
+        </div>
+        <div class="crt-overlay" aria-hidden="true"></div>
+        <div class="tv-static-layer" id="tvStatic" aria-hidden="true"></div>
+        <div class="tv-osd" id="tvOsd">CH-01 · STANDBY</div>
+        <div class="tv-hint" id="tvHint">PRESS POWER</div>
+      </div>
+      <div class="tv-control-deck">
+        <div class="knob-unit" id="channelKnobUnit" role="button" tabindex="0" aria-label="채널 바꾸기">
+          <div class="metal-knob" id="channelKnob"></div>
+          <span class="knob-label">CH</span>
+        </div>
+        <div class="knob-unit" id="volumeKnobUnit" role="button" tabindex="0" aria-label="볼륨 조절">
+          <div class="metal-knob" id="volumeKnob"></div>
+          <span class="knob-label">VOL</span>
+        </div>
+        <div class="speaker-grill-stereo" aria-hidden="true"></div>
+        <div class="tv-power-switch" id="tvPowerBtn" role="button" tabindex="0" aria-label="TV 전원 켜기/끄기">
+          <div class="power-led" id="tvPowerLed"></div>
+          <span class="knob-label">POWER</span>
+        </div>
+      </div>
+    </div>
+    <p class="tv-caption">CH-01 · CYBER GOTHIC BGM &nbsp;/&nbsp; CH-02 · LO-FI CHILL BEATS &nbsp;/&nbsp; CH-03 · MIDNIGHT SYNTH</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ 06 · SHISHI-ODOSHI GARDEN ═══════════════════ -->
+<section class="section" id="garden">
+  <header class="sec-head" data-reveal>
+    <p class="sec-kicker">06 — SHISHI-ODOSHI GARDEN</p>
+    <h2 class="sec-title">고딕 정원의 시시오도시</h2>
+    <p class="sec-desc">대나무에 물이 차오르면 기울어지며 ‘탁!’ — 번뇌 하나가 정화됩니다.</p>
+  </header>
+
+  <div class="garden-panel glass" data-reveal>
+    <div class="garden-bar">
+      <span class="garden-count">번뇌 정화 <b id="cleansedCount">0</b>회</span>
+      <span class="garden-hint">화면을 탭하면 물이 차고 ‘탁!’ 소리가 납니다</span>
+    </div>
+    <div class="shishi-wrap" id="shishiWidget" role="button" tabindex="0" aria-label="시시오도시에 물 채우기">
+      <canvas id="shishiCanvas"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ 07 · GUESTBOOK ═══════════════════ -->
+<section class="section" id="guestbook">
+  <header class="sec-head" data-reveal>
+    <p class="sec-kicker">07 — GUESTBOOK</p>
+    <h2 class="sec-title">방명록</h2>
+    <p class="sec-desc">정원에 들렀다면 한 줄 남겨주세요.</p>
+  </header>
+  <div class="gb-frame glass" data-reveal>
+    <div class="gb-head"><span aria-hidden="true">📖</span> 방명록 <span class="gb-sub">한 줄도 좋아요</span></div>
+    <div class="gb-box">
+      <button class="gb-load" id="gbLoad" type="button">
+        <span class="gb-load-icon" aria-hidden="true">📖</span>
+        <span class="gb-load-title">방명록 불러오기</span>
+        <span class="gb-load-sub">외부 위젯(Cbox)을 이 화면에 연결합니다 — 누르면 로드됩니다</span>
+      </button>
+      <iframe id="gbFrame" data-src="https://www3.cbox.ws/box/?boxid=3561896&boxtag=SA5Jcc" title="방명록" width="100%" height="450" allow="autoplay" allowtransparency="true" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto" hidden></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="footer">
+  <div class="footer-orn" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+  <p class="footer-brand">JUNGYUWORLD</p>
+  <p class="footer-line">This website is powered by <a href="https://siteddukddak.pages.dev/" target="_blank" rel="noopener noreferrer">myself</a></p>
+  <p class="footer-meta">v2 INTERACTIVE PREVIEW · GOTHIC ANTIQUE GARDEN · <a href="https://www.instagram.com/ilovechiika" target="_blank" rel="noopener">@ilovechiika</a></p>
+  <a href="#hero" class="to-top magnetic" aria-label="맨 위로">↑ BACK TO THE GARDEN</a>
+</footer>
+</main>
+
+<noscript>
+  <p style="text-align:center;padding:20px;color:#fbe5a3">이 프리뷰의 인터랙션은 JavaScript가 필요합니다. 기본 링크는 그대로 동작합니다.</p>
+</noscript>
+
+<script>
+/* r158 UMD 빌드의 deprecation 경고만 조용히 필터 (에러 아님) */
+(function(){ var w = console.warn.bind(console); console.warn = function(){ var a = arguments[0]; if (typeof a === 'string' && a.indexOf('build/three.min.js') !== -1) return; w.apply(null, arguments); }; })();
+</script>
+<script src="vendor/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
