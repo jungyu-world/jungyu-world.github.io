@@ -878,7 +878,6 @@
     if (state.pointer.active) {
       state.pointer.x += (state.pointer.tx - state.pointer.x) * pk;
       state.pointer.y += (state.pointer.ty - state.pointer.y) * pk;
-      state.pointer.nx += (state.pointer.nx + (state.pointer.nx - state.pointer.nx)) * 0; // no-op guard
     } else {
       // return pointer-influence gently when pointer leaves
       state.pointer.x += (-20 - state.pointer.x) * pk * 0.4;
@@ -1249,6 +1248,10 @@
     try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
     if (state.dragMoved < 8) {
       triggerBurst(e.clientX, e.clientY);
+    }
+    if (e.pointerType === 'touch') {
+      state.pointer.tActive = 0;
+      state.pointer.active = 0;
     }
   }
 
